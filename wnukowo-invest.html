@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siedlisko Wnukowo — Inwestycja 6% | Domy na Mazurach</title>
+  <meta name="description" content="Kup dom inwestycyjny nad jeziorem Roś na Mazurach. Gwarantowana stopa zwrotu 6% rocznie, pełne zarządzanie najmem, infrastruktura premium." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-deep:   #0D3340;
+      --teal-mid:    #1A4D5E;
+      --teal-soft:   #2A6478;
+      --teal-light:  #4A8FA3;
+      --sand:        #E8DFC8;
+      --sand-light:  #F5F0E4;
+      --copper:      #B87333;
+      --copper-light:#D4924A;
+      --copper-pale: #F0DEC0;
+      --text-dark:   #0D1F26;
+      --text-body:   #2A3D45;
+      --text-muted:  #5A7480;
+      --white:       #FFFFFF;
+      --divider:     rgba(13,51,64,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-body);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(13,31,38,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 1.15rem;
+      color: var(--sand);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--copper-light); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(232,223,200,0.7);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sand); }
+
+    .nav-cta {
+      background: var(--copper);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      letter-spacing: 0.04em !important;
+      text-transform: none !important;
+    }
+    .nav-cta:hover { background: var(--copper-light) !important; }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 640px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('photos/flat/w24.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      filter: brightness(0.7);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(13,31,38,0.2) 0%,
+        rgba(13,31,38,0.1) 40%,
+        rgba(13,31,38,0.75) 80%,
+        rgba(13,31,38,0.92) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      padding: 0 4rem 5rem;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper-light);
+      margin-bottom: 1.2rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--copper-light);
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--copper-pale);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(232,223,200,0.8);
+      font-weight: 300;
+      max-width: 520px;
+      margin-bottom: 2.4rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--copper);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--copper-light); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      border: 1px solid rgba(232,223,200,0.4);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--sand); color: var(--white); }
+
+    /* ── RETURN BANNER ────────────────────────────────────── */
+    .return-banner {
+      background: var(--teal-deep);
+      padding: 3.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5rem;
+      flex-wrap: wrap;
+    }
+
+    .return-main {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .return-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(4rem, 8vw, 6.5rem);
+      font-weight: 600;
+      color: var(--copper-light);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .return-unit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      color: rgba(232,223,200,0.5);
+      font-weight: 400;
+    }
+    .return-label {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      color: var(--sand);
+      font-weight: 300;
+      line-height: 1.4;
+      max-width: 280px;
+    }
+    .return-label strong {
+      display: block;
+      font-weight: 400;
+      color: var(--white);
+      font-size: 1.5rem;
+    }
+
+    .return-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .return-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(232,223,200,0.8);
+      font-size: 0.88rem;
+    }
+    .return-pill::before {
+      content: '✓';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(184,115,51,0.25);
+      color: var(--copper-light);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTIONS ─────────────────────────────────────────── */
+    section { padding: 6rem 4rem; }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      color: var(--teal-deep);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--teal-soft); }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.75;
+    }
+
+    /* ── LOCATION ─────────────────────────────────────────── */
+    .location {
+      background: var(--sand-light);
+    }
+
+    .location-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .location-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 260px 180px;
+      gap: 10px;
+    }
+
+    .location-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .location-gallery img:first-child {
+      grid-column: span 2;
+    }
+
+    .location-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-box {
+      padding: 1.5rem;
+      background: var(--white);
+      border-left: 3px solid var(--copper);
+    }
+
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--teal-deep);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ── PROPERTIES ───────────────────────────────────────── */
+    .properties {
+      background: var(--white);
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .property-card {
+      border: 1px solid var(--divider);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    /* ── SLIDER ── */
+    .property-slider {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      background: #0D1F26;
+    }
+
+    .slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .slider-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      background: rgba(13,31,38,0.55);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+    }
+    .slider-btn:hover { background: rgba(184,115,51,0.8); }
+    .slider-btn.prev { left: 12px; }
+    .slider-btn.next { right: 12px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 10;
+    }
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .slider-dot.active {
+      background: var(--copper-light);
+      transform: scale(1.3);
+    }
+
+    .slider-counter {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.6);
+      background: rgba(13,31,38,0.5);
+      padding: 3px 8px;
+      border-radius: 2px;
+      backdrop-filter: blur(4px);
+    }
+
+    .property-body {
+      padding: 2rem;
+    }
+
+    .property-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 1px;
+      margin-bottom: 1rem;
+    }
+    .tag-blue { background: #E8F2F7; color: #1A4D5E; }
+    .tag-green { background: #E8F3EC; color: #1E5234; }
+
+    .property-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--teal-deep);
+      margin-bottom: 0.3rem;
+    }
+
+    .property-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .property-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+    .spec-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--copper);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .property-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+    .feature-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      background: var(--sand-light);
+      color: var(--text-muted);
+      border-radius: 1px;
+    }
+
+    .property-cta {
+      display: block;
+      text-align: center;
+      padding: 0.9rem;
+      border: 1.5px solid var(--copper);
+      color: var(--copper);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .property-cta:hover {
+      background: var(--copper);
+      color: var(--white);
+    }
+
+    /* ── INFRASTRUCTURE ───────────────────────────────────── */
+    .infra {
+      background: var(--teal-deep);
+      color: var(--sand);
+    }
+    .infra .section-title { color: var(--white); }
+    .infra .section-lead { color: rgba(232,223,200,0.7); }
+    .infra .section-eyebrow { color: var(--copper-light); }
+
+    .infra-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .infra-slider {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .infra-slider .slider-track img {
+      filter: brightness(0.9);
+      transition: filter 0.3s;
+    }
+    .infra-slider .slider-track img:hover { filter: brightness(1); }
+    .infra-label {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(232,223,200,0.9);
+      background: rgba(13,31,38,0.55);
+      padding: 4px 10px;
+      border-radius: 2px;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+      text-transform: uppercase;
+    }
+
+    .infra-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .infra-item {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .infra-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .infra-item-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--sand);
+      margin-bottom: 0.2rem;
+    }
+    .infra-item-desc {
+      font-size: 0.8rem;
+      color: rgba(232,223,200,0.55);
+      line-height: 1.5;
+    }
+
+    /* ── INVESTMENT MODEL ─────────────────────────────────── */
+    .model {
+      background: var(--sand-light);
+    }
+
+    .model-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .model-steps {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .model-step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      position: relative;
+    }
+    .model-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 48px;
+      bottom: 0;
+      width: 1px;
+      background: var(--divider);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--teal-deep);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+      padding-top: 0.7rem;
+    }
+    .step-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .model-highlight {
+      background: var(--teal-deep);
+      padding: 2.5rem;
+      border-radius: 2px;
+      margin-top: 2.5rem;
+    }
+
+    .model-highlight-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--sand);
+      margin-bottom: 1.5rem;
+    }
+
+    .model-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .model-num-item {}
+    .model-num-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--copper-light);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .model-num-label {
+      font-size: 0.78rem;
+      color: rgba(232,223,200,0.6);
+    }
+
+    .model-note {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.78rem;
+      color: rgba(232,223,200,0.45);
+      line-height: 1.6;
+    }
+
+    .model-photo {
+      height: 420px;
+      object-fit: cover;
+      width: 100%;
+      border-radius: 2px;
+    }
+
+    /* ── FAQ ─────────────────────────────────────────────── */
+    .faq {
+      background: var(--white);
+    }
+
+    .faq-inner {
+      max-width: 760px;
+      margin: 3rem auto 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 1.4rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--teal-deep);
+    }
+    .faq-q:hover { color: var(--teal-soft); }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--copper);
+      color: var(--copper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+      font-style: normal;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 0 1.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── CONTACT ─────────────────────────────────────────── */
+    .contact {
+      background: var(--teal-mid);
+      color: var(--sand);
+    }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact .section-title { color: var(--white); }
+    .contact .section-eyebrow { color: var(--copper-light); }
+    .contact .section-lead { color: rgba(232,223,200,0.7); }
+
+    .contact-details {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.95rem;
+      color: var(--sand);
+    }
+    .contact-detail-icon {
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .contact-detail a {
+      color: var(--sand);
+      text-decoration: none;
+    }
+    .contact-detail a:hover { color: var(--copper-light); }
+
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 2.5rem;
+      border-radius: 2px;
+    }
+
+    .form-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(232,223,200,0.6);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px;
+      padding: 0.8rem 1rem;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--copper-light); }
+    .form-group select option { background: var(--teal-deep); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--copper);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border-radius: 2px;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--copper-light); }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    footer {
+      background: var(--teal-deep);
+      padding: 2.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-brand {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      color: var(--sand);
+      font-weight: 400;
+    }
+    .footer-brand span { color: var(--copper-light); }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: rgba(232,223,200,0.4);
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    .footer-contact {
+      font-size: 0.82rem;
+      color: rgba(232,223,200,0.6);
+    }
+    .footer-contact a { color: var(--copper-light); text-decoration: none; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+
+      section { padding: 4rem 1.5rem; }
+      .hero-content { padding: 0 1.5rem 4rem; }
+      .return-banner { padding: 3rem 1.5rem; gap: 2.5rem; }
+
+      .location-inner,
+      .infra-inner,
+      .model-inner,
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+      .properties-grid { grid-template-columns: 1fr; }
+
+      .location-gallery { grid-template-rows: 220px 150px; }
+
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Siedlisko <span>Wnukowo</span></a>
+    <ul class="nav-links">
+      <li><a href="#lokalizacja">Lokalizacja</a></li>
+      <li><a href="#domy">Domy</a></li>
+      <li><a href="#infrastruktura">Infrastruktura</a></li>
+      <li><a href="#inwestycja">Model inwestycji</a></li>
+      <li><a href="#kontakt" class="nav-cta">Zapytaj o ofertę</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Oferta inwestycyjna · Mazury · Jezioro Roś</p>
+      <h1 class="hero-title">
+        Nieruchomość z widokiem<br>
+        na jezioro — i na <em>zwrot<br>z inwestycji</em>.
+      </h1>
+      <p class="hero-sub">
+        Dwa domy na wzgórzu w Siedlisku Wnukowo. Gwarantowana stopa zwrotu 6% rocznie, pełne zarządzanie najmem i dostęp do infrastruktury premium nad jeziorem Roś.
+      </p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary">Zapytaj o ofertę →</a>
+        <a href="#domy" class="btn-ghost">Zobacz domy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETURN BANNER -->
+  <div class="return-banner">
+    <div class="return-main">
+      <span class="return-pct">6%</span>
+      <span class="return-unit">/ rok</span>
+    </div>
+    <div class="return-label">
+      <strong>Gwarantowana stopa zwrotu</strong>
+      niezależna od sezonu —<br>przez cały rok.
+    </div>
+    <div class="return-pills">
+      <p class="return-pill">Zarządzanie najmem w pełni po stronie Wnukowo</p>
+      <p class="return-pill">Możliwość własnego użytkowania przez właściciela</p>
+      <p class="return-pill">Nieruchomość nowo wybudowana, gotowa do wejścia</p>
+      <p class="return-pill">Cena i szczegóły — indywidualnie podczas rozmowy</p>
+    </div>
+  </div>
+
+  <!-- LOKALIZACJA -->
+  <section class="location" id="lokalizacja">
+    <div class="location-inner">
+      <div>
+        <p class="section-eyebrow">Lokalizacja</p>
+        <h2 class="section-title">Mazury. <em>Jezioro Roś.</em><br>6 hektarów prywatnej natury.</h2>
+        <p class="section-lead">
+          Siedlisko Wnukowo leży na wzgórzu przy jeziorze Roś — jednym z największych i najczystszych jezior Mazur. Szczechy Małe 126, gmina Pisz. Z dala od turystycznego zgiełku, blisko wszystkiego, czego potrzeba.
+        </p>
+        <div class="location-stats">
+          <div class="stat-box">
+            <div class="stat-num">6 ha</div>
+            <div class="stat-label">prywatnego terenu</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Roś</div>
+            <div class="stat-label">jezioro, plaża i marina</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Pisz</div>
+            <div class="stat-label">12 km, centrum serwisów</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3 h</div>
+            <div class="stat-label">od Warszawy samochodem</div>
+          </div>
+        </div>
+      </div>
+      <div class="location-gallery">
+        <img src="photos/flat/w03.jpg" alt="Jezioro Roś z widoku na Wnukowo" loading="lazy" />
+        <img src="photos/flat/w07.jpg" alt="Teren Siedliska Wnukowo" loading="lazy" />
+        <img src="photos/flat/w11.jpg" alt="Zachód słońca nad jeziorem" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMY -->
+  <section class="properties" id="domy">
+    <div style="max-width:1200px;margin:0 auto;">
+      <p class="section-eyebrow">Oferta</p>
+      <h2 class="section-title">Dom Niebieski & <em>Dom Zielony</em></h2>
+      <p class="section-lead">Dwie wille na wzgórzu, w stylu mazurskim, z bezpośrednim dostępem do prywatnej plaży i jeziora. Nowo wybudowane, w pełni wyposażone, gotowe do generowania przychodów od pierwszego dnia.</p>
+    </div>
+
+    <div class="properties-grid">
+
+      <!-- DOM NIEBIESKI -->
+      <div class="property-card">
+        <div class="property-slider" id="slider-blue">
+          <div class="slider-track" id="track-blue">
+            <img src="photos/flat/w22.jpg" alt="Dom Niebieski — widok z zewnątrz" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224545.jpg" alt="Salon z kominkiem" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224592.jpg" alt="Salon z sofą" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224605.jpg" alt="Jadalnia" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224497.jpg" alt="Kuchnia" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224514.jpg" alt="Kuchnia — zbliżenie" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224410.jpg" alt="Sypialnia z balkonem" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224478.jpg" alt="Sypialnia" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224444.jpg" alt="Pokój na poddaszu" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224469.jpg" alt="Salon poddasze" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224364.jpg" alt="Łazienka z wanną" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224371.jpg" alt="Łazienka z prysznicem" loading="lazy" />
+            <img src="photos/niebieski dom /siedlisko wnukowo 224560.jpg" alt="Kominek" loading="lazy" />
+          </div>
+          <button class="slider-btn prev" onclick="slide('blue',-1)">&#8592;</button>
+          <button class="slider-btn next" onclick="slide('blue',1)">&#8594;</button>
+          <div class="slider-dots" id="dots-blue"></div>
+          <div class="slider-counter" id="counter-blue">1 / 14</div>
+        </div>
+        <div class="property-body">
+          <span class="property-tag tag-blue">Dom Niebieski</span>
+          <h3 class="property-name">Dom Niebieski</h3>
+          <p class="property-subtitle">Willa na wzgórzu · styl mazurski · jezioro Roś</p>
+          <div class="property-specs">
+            <div class="spec-item"><span class="spec-icon">⬜</span> 150 m² powierzchni</div>
+            <div class="spec-item"><span class="spec-icon">👥</span> do 7 osób</div>
+            <div class="spec-item"><span class="spec-icon">🛏</span> 3 sypialnie</div>
+            <div class="spec-item"><span class="spec-icon">🚿</span> 1 łazienka + toaleta</div>
+            <div class="spec-item"><span class="spec-icon">🔥</span> Salon z kominkiem</div>
+            <div class="spec-item"><span class="spec-icon">🍽</span> Pełna kuchnia</div>
+          </div>
+          <div class="property-features">
+            <span class="feature-tag">Taras z grillem</span>
+            <span class="feature-tag">Klimatyzacja</span>
+            <span class="feature-tag">Wi-Fi</span>
+            <span class="feature-tag">Dostęp do plaży</span>
+            <span class="feature-tag">Nowo wybudowany</span>
+          </div>
+          <a href="#kontakt" class="property-cta">Zapytaj o szczegóły i cenę</a>
+        </div>
+      </div>
+
+      <!-- DOM ZIELONY -->
+      <div class="property-card">
+        <div class="property-slider" id="slider-green">
+          <div class="slider-track" id="track-green">
+            <img src="photos/flat/w23.jpg" alt="Dom Zielony — widok z zewnątrz" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224310.jpg" alt="Salon z zieloną sofą i kominkiem" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224254.jpg" alt="Jadalnia z kominkiem" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224268.jpg" alt="Jadalnia — zbliżenie" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224237.jpg" alt="Kuchnia" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224087.jpg" alt="Sypialnia główna" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224179.jpg" alt="Sypialnia twin" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224183.jpg" alt="Sypialnia twin — inny kąt" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224163.jpg" alt="Sypialnia pod skosem" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224116.jpg" alt="Salon na poddaszu" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224120.jpg" alt="Łazienka z prysznicem" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224130.jpg" alt="Łazienka z wanną" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224189.jpg" alt="Łazienka" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224150.jpg" alt="Korytarz i schody" loading="lazy" />
+            <img src="photos/zielony dom/siedlisko wnukowo 224354.jpg" alt="Przedpokój" loading="lazy" />
+          </div>
+          <button class="slider-btn prev" onclick="slide('green',-1)">&#8592;</button>
+          <button class="slider-btn next" onclick="slide('green',1)">&#8594;</button>
+          <div class="slider-dots" id="dots-green"></div>
+          <div class="slider-counter" id="counter-green">1 / 16</div>
+        </div>
+        <div class="property-body">
+          <span class="property-tag tag-green">Dom Zielony</span>
+          <h3 class="property-name">Dom Zielony</h3>
+          <p class="property-subtitle">Willa na wzgórzu · styl mazurski · jezioro Roś</p>
+          <div class="property-specs">
+            <div class="spec-item"><span class="spec-icon">⬜</span> 170 m² powierzchni</div>
+            <div class="spec-item"><span class="spec-icon">👥</span> do 8 osób</div>
+            <div class="spec-item"><span class="spec-icon">🛏</span> 3 sypialnie</div>
+            <div class="spec-item"><span class="spec-icon">🚿</span> 2 łazienki + toaleta</div>
+            <div class="spec-item"><span class="spec-icon">🔥</span> Salon z kominkiem</div>
+            <div class="spec-item"><span class="spec-icon">🍽</span> Pełna kuchnia</div>
+          </div>
+          <div class="property-features">
+            <span class="feature-tag">Taras z grillem</span>
+            <span class="feature-tag">Klimatyzacja</span>
+            <span class="feature-tag">Wi-Fi</span>
+            <span class="feature-tag">Dostęp do plaży</span>
+            <span class="feature-tag">Nowo wybudowany</span>
+          </div>
+          <a href="#kontakt" class="property-cta">Zapytaj o szczegóły i cenę</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INFRASTRUKTURA -->
+  <section class="infra" id="infrastruktura">
+    <div class="infra-inner">
+      <div>
+        <p class="section-eyebrow">Dla właścicieli</p>
+        <h2 class="section-title" style="color:var(--white);">Infrastruktura,<br>która <em style="color:var(--copper-pale);">przyciąga gości</em>.</h2>
+        <p class="section-lead">Kupując dom, kupujesz też dostęp do pełnej infrastruktury Siedliska. To właśnie ona buduje premiumową ofertę najmu i pozwala utrzymać wysoki obłożenie przez cały rok.</p>
+
+        <div class="infra-list">
+          <div class="infra-item">
+            <div class="infra-icon">🏊</div>
+            <div>
+              <div class="infra-item-name">Basen zewnętrzny</div>
+              <div class="infra-item-desc">Ogrzewany, dostępny sezonowo</div>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">⛵</div>
+            <div>
+              <div class="infra-item-name">Marina i pomost</div>
+              <div class="infra-item-desc">Prywatny, nad jeziorem Roś</div>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">🏖</div>
+            <div>
+              <div class="infra-item-name">Prywatna plaża</div>
+              <div class="infra-item-desc">Wyłącznie dla gości Siedliska</div>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">🚣</div>
+            <div>
+              <div class="infra-item-name">Kajaki, SUP-y, rowery wodne</div>
+              <div class="infra-item-desc">Sprzęt wodny w cenie pobytu</div>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">🎾</div>
+            <div>
+              <div class="infra-item-name">Kort tenisowy</div>
+              <div class="infra-item-desc">Kortowy i rekreacyjny</div>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">🧘</div>
+            <div>
+              <div class="infra-item-name">Ogród medytacji i jogi</div>
+              <div class="infra-item-desc">Hamaki, strefy ciszy i natury</div>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">🍽</div>
+            <div>
+              <div class="infra-item-name">Dom Myśliwego</div>
+              <div class="infra-item-desc">Restauracja i sala bankietowa</div>
+            </div>
+          </div>
+          <div class="infra-item">
+            <div class="infra-icon">🌲</div>
+            <div>
+              <div class="infra-item-name">6 ha prywatnego terenu</div>
+              <div class="infra-item-desc">Lasy, łąki, bieżące ścieżki</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="infra-slider property-slider" id="slider-infra">
+          <div class="slider-track" id="track-infra">
+            <img src="photos/flat/w27.jpg" alt="Prywatna plaża i SUP" />
+            <img src="photos/flat/w19.jpg" alt="Pomost nad jeziorem Roś" loading="lazy" />
+            <img src="photos/flat/w26.jpg" alt="Taras z meblami ogrodowymi" loading="lazy" />
+            <img src="photos/flat/w21.jpg" alt="Siedlisko Wnukowo — widok zewnętrzny" loading="lazy" />
+            <img src="photos/flat/w25.jpg" alt="Dom na wzgórzu — ogród i balkon" loading="lazy" />
+          </div>
+          <button class="slider-btn prev" onclick="slide('infra',-1)">&#8592;</button>
+          <button class="slider-btn next" onclick="slide('infra',1)">&#8594;</button>
+          <div class="slider-dots" id="dots-infra"></div>
+          <div class="infra-label" id="infra-label">Plaża · SUP · Jezioro Roś</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL INWESTYCJI -->
+  <section class="model" id="inwestycja">
+    <div class="model-inner">
+      <div>
+        <p class="section-eyebrow">Model inwestycji</p>
+        <h2 class="section-title">Jak działa<br><em>zwrot 6% rocznie</em>?</h2>
+        <p class="section-lead">Prosty model condo-hotel: kupujesz nieruchomość, my zarządzamy najmem. Ty zbierasz zysk. Możesz też korzystać z domu na własny użytek.</p>
+
+        <div class="model-steps">
+          <div class="model-step">
+            <div class="step-num">01</div>
+            <div>
+              <div class="step-title">Zakup nieruchomości</div>
+              <div class="step-text">Nabywasz jeden z domów jako własność prywatną. Cena i warunki finansowe ustalane indywidualnie podczas rozmowy z naszym zespołem.</div>
+            </div>
+          </div>
+          <div class="model-step">
+            <div class="step-num">02</div>
+            <div>
+              <div class="step-title">Zarządzanie najmem przez Wnukowo</div>
+              <div class="step-text">Siedlisko Wnukowo przejmuje pełną obsługę: rezerwacje, kontakt z gośćmi, sprzątanie, serwis techniczny. Zero obowiązków po stronie właściciela.</div>
+            </div>
+          </div>
+          <div class="model-step">
+            <div class="step-num">03</div>
+            <div>
+              <div class="step-title">Gwarantowany zwrot 6% / rok</div>
+              <div class="step-text">Niezależnie od sezonu i obłożenia, właściciel otrzymuje gwarantowaną stopę zwrotu 6% rocznie od wartości nieruchomości.</div>
+            </div>
+          </div>
+          <div class="model-step">
+            <div class="step-num">04</div>
+            <div>
+              <div class="step-title">Twój dom, twój kalendarz</div>
+              <div class="step-text">Właściciel ma zagwarantowaną możliwość własnego użytkowania domu — terminy uzgadniane indywidualnie z uwzględnieniem kalendarza najmu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <img class="model-photo" src="photos/flat/w02.jpg" alt="Widok na jezioro Roś ze wzgórza Wnukowo" loading="lazy" />
+
+        <div class="model-highlight">
+          <div class="model-highlight-title">Parametry inwestycji</div>
+          <div class="model-numbers">
+            <div class="model-num-item">
+              <div class="model-num-val">6%</div>
+              <div class="model-num-label">gwarantowana stopa<br>zwrotu rocznie</div>
+            </div>
+            <div class="model-num-item">
+              <div class="model-num-val">100%</div>
+              <div class="model-num-label">obsługi po stronie<br>Wnukowo</div>
+            </div>
+            <div class="model-num-item">
+              <div class="model-num-val">2</div>
+              <div class="model-num-label">wille do nabycia<br>w tej ofercie</div>
+            </div>
+            <div class="model-num-item">
+              <div class="model-num-val">∞</div>
+              <div class="model-num-label">możliwości własnego<br>użytkowania*</div>
+            </div>
+          </div>
+          <div class="model-note">
+            * Terminy własnego pobytu uzgadniane z wyprzedzeniem, z uwzględnieniem kalendarza rezerwacji. Pełne szczegóły finansowe, podatkowe i prawne — wyłącznie podczas indywidualnej rozmowy.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div style="max-width:1200px;margin:0 auto;">
+      <p class="section-eyebrow">FAQ inwestora</p>
+      <h2 class="section-title">Najczęstsze pytania</h2>
+    </div>
+    <div class="faq-inner">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Jakie są koszty utrzymania po zakupie?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-a">
+          Koszty utrzymania nieruchomości (media, serwis, ubezpieczenie) są rozliczane w ramach umowy zarządczej. Dokładny podział kosztów i warunki umowy omawiane są indywidualnie — skontaktuj się z nami, aby otrzymać pełne zestawienie.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Jak wygląda kwestia podatkowa przy najmie krótkoterminowym?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-a">
+          Najem krótkoterminowy podlega opodatkowaniu — dostępne są różne formy rozliczenia (ryczałt, zasady ogólne). Zalecamy konsultację z doradcą podatkowym. Chętnie wskażemy sprawdzonych specjalistów z doświadczeniem w tym modelu inwestycji.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Kiedy mogę korzystać z domu dla siebie?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-a">
+          Właściciel ma zagwarantowane prawo do własnych pobytów. Terminy ustalane są z wyprzedzeniem w porozumieniu z działem rezerwacji Wnukowo. Szczegóły dostępności (np. pula dni w roku, procedura zgłoszenia) omówione podczas indywidualnej rozmowy.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Czy stopa zwrotu 6% jest gwarantowana umownie?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-a">
+          Tak — stopa zwrotu jest elementem umowy inwestycyjnej. Dokładne warunki gwarancji, mechanizm wypłat i okresy rozliczeniowe są precyzyjnie opisane w dokumentacji, którą przekazujemy każdemu zainteresowanemu inwestorowi podczas indywidualnej prezentacji oferty.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Czy mogę odsprzedać nieruchomość?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-a">
+          Nieruchomość jest Twoją pełną własnością i możesz ją odsprzedać. Warunki ewentualnego prawa pierwszeństwa lub inne klauzule umowne omawiane są podczas rozmowy inwestycyjnej.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Co dzieje się, gdy dom stoi pusty poza sezonem?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-a">
+          Gwarantowany zwrot 6% jest niezależny od obłożenia. Wnukowo Siedlisko aktywnie prowadzi sprzedaż pobytów przez cały rok (oferty biznesowe, retreat, ferie, itp.), co minimalizuje okresy bezczynności. Nawet przy niskim sezonie Twój zwrot pozostaje niezmieniony.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt">
+    <div class="contact-inner">
+      <div>
+        <p class="section-eyebrow">Kontakt</p>
+        <h2 class="section-title">Umów prezentację<br><em style="color:var(--copper-pale);">i poznaj szczegóły</em>.</h2>
+        <p class="section-lead">
+          Ceny, warunki finansowe i dokumentacja inwestycyjna — wyłącznie podczas indywidualnej rozmowy. Napisz lub zadzwoń, a odezwiemy się w ciągu 24 godzin.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="contact-detail-icon">📞</span>
+            <span><a href="tel:+48600040404">+48 600 040 404</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">✉️</span>
+            <span><a href="mailto:rezerwacje@wnukowo.pl">rezerwacje@wnukowo.pl</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">📍</span>
+            <span>Szczechy Małe 126, 12-200 Pisz<br>Mazury, Polska</span>
+          </div>
+        </div>
+
+        <div style="margin-top:3rem;">
+          <img src="photos/flat/w04.jpg" alt="Siedlisko Wnukowo z lotu ptaka" loading="lazy"
+            style="width:100%;height:260px;object-fit:cover;border-radius:2px;filter:brightness(0.8);" />
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Zapytaj o ofertę inwestycyjną</div>
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Imię i nazwisko</label>
+              <input type="text" placeholder="Jan Kowalski" />
+            </div>
+            <div class="form-group">
+              <label>Telefon</label>
+              <input type="tel" placeholder="+48 xxx xxx xxx" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="jan@firma.pl" />
+          </div>
+          <div class="form-group">
+            <label>Zainteresowany domem</label>
+            <select>
+              <option value="">Wybierz...</option>
+              <option>Dom Niebieski (150 m², 7 osób)</option>
+              <option>Dom Zielony (170 m², 8 osób)</option>
+              <option>Oba — chcę poznać pełną ofertę</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Wiadomość (opcjonalnie)</label>
+            <textarea placeholder="Powiedz nam coś o swoich planach inwestycyjnych lub zadaj pytanie..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Wyślij zapytanie →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Siedlisko <span>Wnukowo</span></div>
+    <div class="footer-note">
+      Niniejszy materiał ma charakter informacyjny i nie stanowi oferty w rozumieniu Kodeksu Cywilnego. Szczegóły finansowe i prawne przekazywane są wyłącznie podczas indywidualnych rozmów z zainteresowanymi inwestorami.
+    </div>
+    <div class="footer-contact">
+      <a href="tel:+48600040404">+48 600 040 404</a><br>
+      <a href="mailto:rezerwacje@wnukowo.pl">rezerwacje@wnukowo.pl</a>
+    </div>
+  </footer>
+
+  <script>
+    // ── SLIDERS ──────────────────────────────────────────────
+    const sliders = {};
+
+    function initSlider(id) {
+      const track = document.getElementById('track-' + id);
+      const total = track.children.length;
+      const dotsEl = document.getElementById('dots-' + id);
+
+      sliders[id] = { current: 0, total };
+
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement('div');
+        d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+        d.onclick = () => goTo(id, i);
+        dotsEl.appendChild(d);
+      }
+    }
+
+    function goTo(id, index) {
+      const s = sliders[id];
+      s.current = (index + s.total) % s.total;
+      document.getElementById('track-' + id).style.transform = `translateX(-${s.current * 100}%)`;
+      document.getElementById('counter-' + id).textContent = `${s.current + 1} / ${s.total}`;
+      document.querySelectorAll(`#dots-${id} .slider-dot`).forEach((d, i) =>
+        d.classList.toggle('active', i === s.current)
+      );
+    }
+
+    function slide(id, dir) {
+      goTo(id, sliders[id].current + dir);
+    }
+
+    // touch / swipe
+    function addSwipe(id) {
+      const el = document.getElementById('slider-' + id);
+      let startX = 0;
+      el.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+      el.addEventListener('touchend', e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) slide(id, diff > 0 ? 1 : -1);
+      });
+    }
+
+    initSlider('blue');  addSwipe('blue');
+    initSlider('green'); addSwipe('green');
+    initSlider('infra'); addSwipe('infra');
+
+    // ── FAQ ───────────────────────────────────────────────────
+    function toggleFaq(btn) {
+      btn.closest('.faq-item').classList.toggle('open');
+    }
+
+    // ── SCROLL REVEAL ─────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.property-card, .stat-box, .infra-item, .model-step, .faq-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
